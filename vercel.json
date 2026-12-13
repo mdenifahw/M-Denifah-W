@@ -1,0 +1,42 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/*.php": {
+      "runtime": "vercel-php@0.7.4",
+      "includeFiles": "{index.php,project.php,includes/**}"
+    }
+  },
+  "routes": [
+    {
+      "src": "^/assets/(.*)$",
+      "dest": "/assets/$1"
+    },
+    {
+      "src": "^/images/(.*)$",
+      "dest": "/images/$1"
+    },
+    {
+      "src": "^/downloads/(.*)$",
+      "dest": "/downloads/$1"
+    },
+    {
+      "src": "^/api/send-message(\\.php)?$",
+      "dest": "/api/send-message.php"
+    },
+    {
+      "src": "^/project(\\.php)?$",
+      "dest": "/api/project.php"
+    },
+    {
+      "src": "^/(portofolio|skills|experience|contact)(\\.php)?$",
+      "status": 302,
+      "headers": {
+        "Location": "/#$1"
+      }
+    },
+    {
+      "src": "^/(index\\.php)?$",
+      "dest": "/api/index.php"
+    }
+  ]
+}

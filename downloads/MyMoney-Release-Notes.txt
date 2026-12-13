@@ -1,0 +1,14 @@
+My Money — Personal Finance Mobile Application
+==============================================
+Developer : M. Denifah Wirayudha (Sistem Komputer)
+Platform  : Android (Java / Android Studio)
+Category  : Mobile App — Manajemen Keuangan Pribadi
+
+Fitur Utama:
+- Pencatatan pemasukan & pengeluaran harian secara cepat
+- Pengelompokan kategori transaksi
+- Perhitungan saldo otomatis & histori keuangan
+
+Catatan Instalasi:
+Letakkan file APK rilis terbaru (misalnya MyMoney-v1.0.apk) di folder downloads/
+dan perbarui path 'file' pada includes/data.php jika ingin langsung mengunduh file .apk.

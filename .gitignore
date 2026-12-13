@@ -1,0 +1,4 @@
+.vercel
+includes/secrets.php
+.DS_Store
+Thumbs.db
