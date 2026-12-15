@@ -21,7 +21,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $oldMessage = trim((string) ($_POST['message'] ?? ''));
 
     if ($honeypot !== '') {
-        $formFeedback = ['ok' => true, 'message' => 'Pesan berhasil dikirim!'];
+        $formFeedback = ['ok' => true, 'message' => 'Pesan berhasil terkirim. Terima kasih telah menghubungi saya!'];
         $oldEmail = '';
         $oldMessage = '';
     } elseif (!verify_csrf_token($token)) {
@@ -47,7 +47,6 @@ require __DIR__ . '/includes/header.php';
        ====================================================================== -->
   <section id="home" class="page-section hero-section" data-section="home" aria-labelledby="hero-heading">
     <div class="container hero-grid">
-      <!-- Kolom Kiri: Sapaan, Deskripsi & Marquee Tools -->
       <div class="hero-content">
         <p class="eyebrow-line">WELCOME TO MY WEBSITE</p>
 
@@ -63,7 +62,7 @@ require __DIR__ . '/includes/header.php';
 
         <div class="hero-meta-tags" aria-label="Ringkasan Profil">
           <span class="meta-chip"><?= e(SITE_ROLE) ?></span>
-          <span class="meta-chip">Web, Mobile &amp; IoT</span>
+          <span class="meta-chip">Software, IoT, Networking &amp; AI</span>
         </div>
 
         <div class="hero-actions">
@@ -152,20 +151,13 @@ require __DIR__ . '/includes/header.php';
   </section>
 
   <!-- ======================================================================
-       SECTION 2: PORTOFOLIO
+       SECTION 2: PORTOFOLIO (Foto Kiri + 4 Tombol Kartu Kategori Bergambar di Kanan)
        ====================================================================== -->
   <section id="portofolio" class="page-section section-band section-divider" data-section="portofolio" aria-labelledby="portfolio-section-title">
     <div class="container portfolio-layout">
-      <!-- Kolom Kiri: Foto Semi Formal 2 + Ringkasan Profil (mengisi ruang bawah secara seimbang di desktop) -->
+      <!-- Kolom Kiri: Foto Semi Formal 2 + Catatan Singkat -->
       <aside class="portfolio-aside" aria-label="Profil dan Foto Portofolio">
         <div class="portfolio-aside-inner">
-          <div class="section-intro-left">
-            <h2 id="portfolio-section-title" class="page-title">Portofolio</h2>
-            <p class="page-lead">
-              Daftar project aplikasi, alat berbasis mikrokontroler, dan desain teknis yang pernah saya bangun selama kuliah maupun di luar kampus.
-            </p>
-          </div>
-
           <div class="polaroid-stage polaroid-stage-compact">
             <div class="aura-layer aura-outer" aria-hidden="true"></div>
             <div class="aura-layer aura-inner" aria-hidden="true"></div>
@@ -189,7 +181,6 @@ require __DIR__ . '/includes/header.php';
             </figure>
           </div>
 
-          <!-- Kartu Catatan Profil & Ringkasan Project agar area bawah foto tidak kosong di Desktop -->
           <div class="profile-notes-card">
             <h3 class="profile-notes-title">Sekilas Tentang Saya</h3>
             <dl class="profile-notes-list">
@@ -200,163 +191,105 @@ require __DIR__ . '/includes/header.php';
                 </div>
               <?php endforeach; ?>
             </dl>
-
-            <div class="aside-stats" aria-label="Jumlah Project per Kategori">
-              <div class="stat-pill">
-                <strong><?= count(PORTFOLIO_CATEGORIES['software']['projects']) ?></strong>
-                <span>Software</span>
-              </div>
-              <div class="stat-pill">
-                <strong><?= count(PORTFOLIO_CATEGORIES['hardware']['projects']) ?></strong>
-                <span>Hardware</span>
-              </div>
-              <div class="stat-pill">
-                <strong><?= count(PORTFOLIO_CATEGORIES['design']['projects']) ?></strong>
-                <span>Design</span>
-              </div>
-            </div>
-
-            <a href="#contact" class="profile-notes-cta">
-              <span>Ingin berdiskusi soal project? Kirim pesan</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </a>
           </div>
         </div>
       </aside>
 
-      <!-- Kolom Kanan: 3 Tabel Project -->
-      <div class="portfolio-tables-stack">
-        <?php foreach (PORTFOLIO_CATEGORIES as $catKey => $category): ?>
-          <?php $isScrollable = count($category['projects']) > 3; ?>
-          <section class="surface-card table-card" aria-labelledby="heading-<?= e($catKey) ?>">
-            <header class="card-header">
-              <div>
-                <h3 id="heading-<?= e($catKey) ?>" class="card-title"><?= e($category['title']) ?></h3>
-                <p class="card-subtitle"><?= e($category['subtitle']) ?></p>
-              </div>
-            </header>
+      <!-- Kolom Kanan: Judul Portofolio + 4 Tombol Divisi Bergambar (2x2) -->
+      <div class="portfolio-divisions-col">
+        <header class="portfolio-divisions-head">
+          <h2 id="portfolio-section-title" class="page-title">Portofolio</h2>
+          <p class="page-lead">
+            Pilih salah satu divisi di bawah ini untuk melihat daftar project yang pernah saya kerjakan.
+          </p>
+        </header>
 
-            <div
-              class="table-wrapper<?= $isScrollable ? ' is-scrollable' : '' ?>"
-              tabindex="0"
-              role="region"
-              aria-labelledby="heading-<?= e($catKey) ?>"
+        <div class="category-cards-grid">
+          <?php foreach (PORTFOLIO_CATEGORIES as $catKey => $category): ?>
+            <a
+              href="category.php?cat=<?= e(rawurlencode($catKey)) ?>"
+              class="category-card-btn"
+              aria-label="Buka kategori <?= e($category['title']) ?> (<?= count($category['projects']) ?> project)"
             >
-              <table class="data-table portfolio-table">
-                <caption class="visually-hidden"><?= e($category['title'] . ' — ' . $category['subtitle']) ?></caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Project</th>
-                    <th scope="col">Jenis</th>
-                    <th scope="col">Tools</th>
-                    <th scope="col">Fungsi</th>
-                    <th scope="col" class="col-action">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <?php foreach ($category['projects'] as $project): ?>
-                    <?php $action = resolve_portfolio_action($project); ?>
-                    <tr>
-                      <th scope="row" class="cell-primary">
-                        <span class="project-name"><?= e($project['name']) ?></span>
-                      </th>
-                      <td data-label="Jenis">
-                        <span class="type-badge"><?= e($project['type']) ?></span>
-                      </td>
-                      <td data-label="Tools">
-                        <span class="tools-text"><?= e($project['tools']) ?></span>
-                      </td>
-                      <td data-label="Fungsi" class="cell-desc">
-                        <?= e($project['function']) ?>
-                      </td>
-                      <td data-label="Aksi" class="col-action">
-                        <a
-                          href="<?= e($action['href']) ?>"
-                          class="btn btn-table-action"
-                          <?= $action['external'] ? 'target="_blank" rel="noopener noreferrer"' : '' ?>
-                        >
-                          <span><?= e($action['label']) ?></span>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M7 17 17 7"></path>
-                            <path d="M7 7h10v10"></path>
-                          </svg>
-                        </a>
-                      </td>
-                    </tr>
-                  <?php endforeach; ?>
-                </tbody>
-              </table>
-            </div>
-          </section>
-        <?php endforeach; ?>
+              <div class="category-card-media">
+                <img
+                  src="<?= e(asset_url($category['cover'])) ?>"
+                  alt="<?= e($category['title']) ?>"
+                  loading="lazy"
+                  class="category-card-img"
+                >
+                <span class="category-card-badge"><?= count($category['projects']) ?> Project</span>
+              </div>
+              <div class="category-card-caption">
+                <span class="category-card-title"><?= e($category['caption']) ?></span>
+                <svg class="category-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </div>
+            </a>
+          <?php endforeach; ?>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       SECTION 3: SKILLS
+       SECTION 3: SKILLS (4 Kategori — Logo/Icon Saja Tanpa Teks Statis + Interaktif)
        ====================================================================== -->
   <section id="skills" class="page-section section-band section-divider" data-section="skills" aria-labelledby="skills-section-title">
     <div class="container">
-      <header class="section-head-simple">
-        <div>
-          <h2 id="skills-section-title" class="page-title">Skills</h2>
-          <p class="page-lead">
-            Perangkat lunak, mikrokontroler, dan perangkat jaringan yang biasa saya gunakan dalam perkuliahan maupun pengerjaan project.
-          </p>
+      <header class="skills-header-center">
+        <h2 id="skills-section-title" class="page-title">Skills</h2>
+        <p class="page-lead">
+          Bahasa pemrograman, framework, perangkat lunak, serta platform AI yang saya gunakan. Arahkan kursor atau ketuk ikon untuk melihat namanya.
+        </p>
+
+        <!-- Filter Interaktif Kategori Skills -->
+        <div class="skills-filter-bar" role="toolbar" aria-label="Filter Kategori Skills">
+          <button type="button" class="skill-filter-btn is-active" data-skill-filter="all" aria-pressed="true">
+            Semua
+          </button>
+          <?php foreach (SKILLS_CATEGORIES as $group): ?>
+            <button type="button" class="skill-filter-btn" data-skill-filter="<?= e($group['id']) ?>" aria-pressed="false">
+              <?= e($group['title']) ?>
+            </button>
+          <?php endforeach; ?>
         </div>
       </header>
 
-      <div class="stacked-tables">
+      <div class="skills-Showcase-stack" id="skills-showcase">
         <?php foreach (SKILLS_CATEGORIES as $group): ?>
-          <?php $isScrollable = count($group['items']) > 4; ?>
           <section
-            id="<?= e($group['id']) ?>"
-            class="surface-card table-card"
-            aria-labelledby="title-<?= e($group['id']) ?>"
+            class="skill-category-block"
+            data-skill-group="<?= e($group['id']) ?>"
+            aria-labelledby="skill-heading-<?= e($group['id']) ?>"
           >
-            <header class="card-header">
-              <div>
-                <h3 id="title-<?= e($group['id']) ?>" class="card-title"><?= e($group['title']) ?></h3>
-                <p class="card-subtitle"><?= e($group['subtitle']) ?></p>
-              </div>
-            </header>
+            <h3 id="skill-heading-<?= e($group['id']) ?>" class="skill-category-title">
+              <?= e($group['title']) ?>
+            </h3>
 
-            <div
-              class="table-wrapper<?= $isScrollable ? ' is-scrollable' : '' ?>"
-              tabindex="0"
-              role="region"
-              aria-labelledby="title-<?= e($group['id']) ?>"
-            >
-              <table class="data-table skills-table">
-                <caption class="visually-hidden"><?= e($group['title']) ?></caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Skill / Tool</th>
-                    <th scope="col">Kategori</th>
-                    <th scope="col">Penggunaan</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <?php foreach ($group['items'] as $skill): ?>
-                    <tr>
-                      <th scope="row" class="cell-primary">
-                        <span class="skill-name"><?= e($skill['name']) ?></span>
-                      </th>
-                      <td data-label="Kategori">
-                        <span class="type-badge"><?= e($skill['category']) ?></span>
-                      </td>
-                      <td data-label="Penggunaan" class="cell-desc">
-                        <?= e($skill['focus']) ?>
-                      </td>
-                    </tr>
-                  <?php endforeach; ?>
-                </tbody>
-              </table>
-            </div>
+            <ul class="skill-icons-grid">
+              <?php foreach ($group['items'] as $skill): ?>
+                <li class="skill-icon-item">
+                  <button
+                    type="button"
+                    class="skill-icon-tile"
+                    data-skill-name="<?= e($skill['name']) ?>"
+                    aria-label="<?= e($skill['name']) ?>"
+                  >
+                    <img
+                      src="<?= e(asset_url($skill['icon'])) ?>"
+                      alt="<?= e($skill['name']) ?>"
+                      loading="lazy"
+                      width="40"
+                      height="40"
+                      class="skill-icon-img"
+                    >
+                  </button>
+                </li>
+              <?php endforeach; ?>
+            </ul>
           </section>
         <?php endforeach; ?>
       </div>
@@ -523,7 +456,7 @@ require __DIR__ . '/includes/header.php';
           <p class="contact-copyright"><?= e(SITE_COPYRIGHT) ?></p>
         </div>
 
-        <!-- Bagian Tengah: Logo Aplikasi Social Media (A: Gmail, B: LinkedIn, C: GitHub, D: Instagram) -->
+        <!-- Bagian Tengah: Logo Aplikasi Social Media -->
         <div class="contact-col-social" aria-label="Tautan Media Sosial">
           <div class="social-grid-2x2">
             <?php foreach (SOCIAL_LINKS as $social): ?>

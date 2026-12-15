@@ -17,40 +17,32 @@ const HOME_TECHNOLOGIES = [
     ['name' => 'Google Antigravity', 'image' => 'images/4.5 Google Antigravity.jpg', 'tag' => 'Development IDE'],
 ];
 
-// Informasi singkat di bawah foto kedua pada bagian Portofolio (mengisi ruang kosong desktop secara natural)
 const PORTFOLIO_PROFILE_NOTES = [
-    ['label' => 'Pendidikan',    'value' => 'S1 Sistem Komputer — Universitas Raharja (Semester 7)'],
-    ['label' => 'Kesibukan',     'value' => 'Bekerja di PT Gajah Tunggal Tbk sambil aktif mengembangkan project'],
-    ['label' => 'Fokus Teknis',  'value' => 'Web PHP Native, Android Java, IoT ESP32 & Desain Teknis'],
-    ['label' => 'Domisili',      'value' => 'Kota Tangerang, Banten'],
+    ['label' => 'Pendidikan',   'value' => 'S1 Sistem Komputer — Universitas Raharja (Semester 7)'],
+    ['label' => 'Kesibukan',    'value' => 'Bekerja di PT Gajah Tunggal Tbk sambil aktif membangun project'],
+    ['label' => 'Domisili',     'value' => 'Kota Tangerang, Banten'],
 ];
 
 /*
- * PANDUAN PENGISIAN PROJECT & FOTO:
+ * 4 DIVISI / KATEGORI PORTOFOLIO
  * ---------------------------------------------------------------------------
- * kind:
- *   - 'website'  : Project murni website -> tombol di tabel langsung membuka link 'website'.
- *   - 'mixed'    : Project campuran (Web + Mobile) -> tombol di tabel membuka halaman detail project,
- *                  dan di dalamnya tersedia tombol link menuju website + galeri foto slider kiri/kanan.
- *   - 'mobile'   : Project aplikasi mobile -> tombol di tabel membuka halaman detail project
- *                  (dilengkapi tombol unduh file & galeri foto slider kiri/kanan).
- *   - 'hardware' : Project IoT / Mikrokontroler -> tombol di tabel membuka halaman detail project
- *                  (dilengkapi kotak foto di kanan + tombol menuju video YouTube).
- *   - 'design'   : Project Desain -> tombol di tabel membuka halaman galeri hasil desain.
+ * Masing-masing kategori tampil sebagai kartu gambar bergaya tombol di #portofolio
+ * dan mengarah ke halaman category.php?cat=<key> yang dilengkapi GIF interaktif
+ * di bagian atas serta tabel daftar project di bawahnya.
  *
- * Cara menambah foto project:
- *   Simpan foto di folder images/ lalu tambahkan ke array 'gallery':
- *   ['src' => 'images/nama-foto-1.png', 'caption' => 'Tampilan Halaman Login'],
- *   ['src' => 'images/nama-foto-2.png', 'caption' => 'Tampilan Dashboard'],
- *
- *   Jika jumlah foto di 'gallery' kurang dari 'gallerySlots', sisa slot otomatis tampil
- *   sebagai kotak kosong (placeholder) yang rapi dan bisa digeser dengan tombol kiri & kanan.
+ * Catatan:
+ * - 'cover' : gambar latar kartu kategori di halaman utama (dari folder images/)
+ * - 'gif'   : URL atau path lokal file GIF animasi di bagian atas halaman kategori
  */
 const PORTFOLIO_CATEGORIES = [
-    'software' => [
-        'title'    => 'Software Project',
-        'subtitle' => 'Website App & Mobile App',
-        'projects' => [
+    'software-engineer' => [
+        'title'       => 'Software Engineer',
+        'caption'     => 'SOFTWARE ENGINEER',
+        'subtitle'    => 'Website App, Mobile App & UI/UX Prototyping',
+        'description' => 'Pengembangan aplikasi berbasis web PHP Native, aplikasi mobile Android (Java), serta perancangan antarmuka sistem.',
+        'cover'       => 'images/2.0 Software Engineer.png',
+        'gif'         => 'https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif',
+        'projects'    => [
             [
                 'slug'         => 'this-web',
                 'name'         => 'This Web',
@@ -58,7 +50,7 @@ const PORTFOLIO_CATEGORIES = [
                 'type'         => 'Website',
                 'tools'        => 'PHP Native',
                 'function'     => 'Website Portfolio Pribadi untuk menampilkan project dan pengalaman saya',
-                'website'      => '#home',
+                'website'      => 'index.php#home',
                 'summary'      => 'Website pribadi yang saya bangun menggunakan PHP Native tanpa framework berat untuk merangkum riwayat kuliah, project yang pernah dikerjakan, serta pengalaman kerja dan organisasi.',
                 'highlights'   => [
                     'Navigasi satu halaman (Home, Portofolio, Skills, Experience, Contact)',
@@ -131,12 +123,30 @@ const PORTFOLIO_CATEGORIES = [
                 'gallerySlots' => 3,
                 'download'     => null,
             ],
+            [
+                'slug'         => 'figma-design',
+                'name'         => 'Figma UI/UX Design',
+                'kind'         => 'design',
+                'type'         => 'UI/UX Design',
+                'tools'        => 'Figma',
+                'function'     => 'Perancangan wireframe, prototype, dan tampilan antarmuka aplikasi web maupun mobile',
+                'summary'      => 'Dokumentasi rancangan antarmuka aplikasi dan website yang saya kerjakan di Figma sebelum diimplementasikan ke dalam kode.',
+                'highlights'   => [],
+                'gallery'      => [],
+                'gallerySlots' => 3,
+                'download'     => null,
+            ],
         ],
     ],
-    'hardware' => [
-        'title'    => 'Hardware Project',
-        'subtitle' => 'Mikrokontroler, IoT & Embedded System',
-        'projects' => [
+
+    'embedded-iot' => [
+        'title'       => 'Embedded System & IoT',
+        'caption'     => 'EMBEDDED SYSTEM & IOT',
+        'subtitle'    => 'Mikrokontroler, Sensor, Otomasi & Desain CAD',
+        'description' => 'Perancangan perangkat berbasis ESP32, ESP32-CAM, Arduino, beserta desain komponen teknis pendukungnya.',
+        'cover'       => 'images/2.1 Embedded System & IoT.png',
+        'gif'         => 'https://media.giphy.com/media/l0HlNaQ6gWfllcjDO/giphy.gif',
+        'projects'    => [
             [
                 'slug'         => 'smart-farming',
                 'name'         => 'Smart Farming',
@@ -144,7 +154,7 @@ const PORTFOLIO_CATEGORIES = [
                 'type'         => 'IoT',
                 'tools'        => 'ESP32',
                 'function'     => 'Untuk memanajemen sebuah pertanian sederhana dengan bantuan Mikrokontroler',
-                'youtube'      => 'https://www.youtube.com/', // Ganti dengan link video YouTube Smart Farming kamu
+                'youtube'      => 'https://www.youtube.com/',
                 'summary'      => 'Rangkaian otomasi pertanian sederhana berbasis mikrokontroler ESP32 yang membaca kelembapan tanah serta kondisi lingkungan, lalu mengatur penyiraman tanaman secara otomatis.',
                 'highlights'   => [
                     'Pembacaan sensor kelembapan tanah dan suhu secara berkala',
@@ -162,7 +172,7 @@ const PORTFOLIO_CATEGORIES = [
                 'type'         => 'IoT',
                 'tools'        => 'ESP32-CAM',
                 'function'     => 'Melakukan absensi melalui penangkapan gambar QR dengan ESP32-CAM',
-                'youtube'      => 'https://www.youtube.com/', // Ganti dengan link video YouTube Absensi ESP32-CAM kamu
+                'youtube'      => 'https://www.youtube.com/',
                 'summary'      => 'Alat absensi mandiri menggunakan modul kamera ESP32-CAM untuk memindai QR Code dan langsung mengirimkan data kehadiran ke sistem pencatatan melalui jaringan Wi-Fi.',
                 'highlights'   => [
                     'Pembacaan QR Code langsung dari kamera ESP32-CAM',
@@ -173,34 +183,109 @@ const PORTFOLIO_CATEGORIES = [
                 'gallerySlots' => 3,
                 'download'     => null,
             ],
-        ],
-    ],
-    'design' => [
-        'title'    => 'Design Project',
-        'subtitle' => 'Design Grafis (Figma, AutoCAD, KiCAD)',
-        'projects' => [
             [
-                'slug'         => 'figma-design',
-                'name'         => 'Figma',
+                'slug'         => 'autocad-design',
+                'name'         => 'AutoCAD Technical Design',
                 'kind'         => 'design',
-                'type'         => 'UI/UX Design',
-                'tools'        => 'Figma',
-                'function'     => 'Perancangan wireframe, prototype, dan tampilan antarmuka aplikasi web maupun mobile',
-                'summary'      => 'Dokumentasi rancangan antarmuka aplikasi dan website yang saya kerjakan di Figma sebelum diimplementasikan ke dalam kode.',
+                'type'         => 'Technical CAD',
+                'tools'        => 'AutoCAD & KiCAD',
+                'function'     => 'Pembuatan gambar kerja, skematik, dan desain enclosure perangkat keras 2D/3D',
+                'summary'      => 'Kumpulan gambar teknik dan rancangan komponen perangkat keras yang saya buat menggunakan AutoCAD dan KiCAD.',
                 'highlights'   => [],
                 'gallery'      => [],
                 'gallerySlots' => 3,
                 'download'     => null,
             ],
+        ],
+    ],
+
+    'networking' => [
+        'title'       => 'Networking',
+        'caption'     => 'NETWORKING',
+        'subtitle'    => 'Topologi Jaringan, Analisis Paket & Konfigurasi Router',
+        'description' => 'Simulasi arsitektur jaringan komputer, manajemen perangkat MikroTik via Winbox, serta analisis lalu lintas paket data.',
+        'cover'       => 'images/2.2 Networking.jpg',
+        'gif'         => 'https://media.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif',
+        'projects'    => [
             [
-                'slug'         => 'autocad-design',
-                'name'         => 'AutoCAD',
-                'kind'         => 'design',
-                'type'         => 'Technical CAD',
-                'tools'        => 'AutoCAD',
-                'function'     => 'Pembuatan gambar kerja dan desain teknis 2D/3D dengan ukuran presisi',
-                'summary'      => 'Kumpulan gambar teknik dan rancangan komponen yang saya buat menggunakan AutoCAD.',
-                'highlights'   => [],
+                'slug'         => 'enterprise-vlan-topology',
+                'name'         => 'Simulasi Topologi LAN & VLAN',
+                'kind'         => 'mobile',
+                'type'         => 'Network Simulation',
+                'tools'        => 'Cisco Packet Tracer',
+                'function'     => 'Perancangan segmentasi jaringan multi-divisi menggunakan VLAN, routing antar-subnet, dan DHCP server',
+                'website'      => '',
+                'summary'      => 'Perancangan dan pengujian simulasi topologi jaringan skala gedung di Cisco Packet Tracer untuk memisahkan lalu lintas antar-departemen menggunakan VLAN dan routing terpusat.',
+                'highlights'   => [
+                    'Pembagian subnet IP dan konfigurasi VLAN pada switch manageable',
+                    'Inter-VLAN routing serta pengaturan DHCP otomatis per segmen',
+                    'Pengujian konektivitas dan keamanan akses antar-jaringan',
+                ],
+                'gallery'      => [],
+                'gallerySlots' => 3,
+                'download'     => null,
+            ],
+            [
+                'slug'         => 'packet-analysis-mikrotik',
+                'name'         => 'Manajemen Router & Analisis Paket',
+                'kind'         => 'mobile',
+                'type'         => 'Network Administration',
+                'tools'        => 'Winbox, Wireshark & Ubuntu',
+                'function'     => 'Konfigurasi dasar router MikroTik serta pemantauan trafik jaringan untuk troubleshooting',
+                'website'      => '',
+                'summary'      => 'Eksplorasi manajemen bandwidth, firewall NAT pada MikroTik melalui Winbox serta inspeksi paket protokol jaringan menggunakan Wireshark di lingkungan Linux Ubuntu.',
+                'highlights'   => [
+                    'Konfigurasi IP, NAT, DHCP, dan manajemen bandwidth dasar via Winbox',
+                    'Capture dan filter paket TCP/UDP/HTTP menggunakan Wireshark',
+                    'Pengujian layanan jaringan menggunakan utilitas CLI pada Ubuntu',
+                ],
+                'gallery'      => [],
+                'gallerySlots' => 3,
+                'download'     => null,
+            ],
+        ],
+    ],
+
+    'artificial-intelligence' => [
+        'title'       => 'Artificial Intelligence',
+        'caption'     => 'ARTIFICIAL INTELLIGENCE',
+        'subtitle'    => 'AI-Assisted Engineering, Prompt Workflow & Agentic Automation',
+        'description' => 'Pemanfaatan model AI modern dan agentic workflow untuk mempercepat riset, penulisan kode, dan otomasi tugas teknis.',
+        'cover'       => 'images/2.3 Artificial Intelligence.png',
+        'gif'         => 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenZyZHI5OXM2eW95b3pmMG40cWVrMDhtNjVuM3A4dGNxa2g2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L1R1tvI9svkIWwpVYr/giphy.gif',
+        'projects'    => [
+            [
+                'slug'         => 'agentic-dev-workflow',
+                'name'         => 'Agentic Web & App Workflow',
+                'kind'         => 'mobile',
+                'type'         => 'AI Engineering',
+                'tools'        => 'Claude AI & Antigravity',
+                'function'     => 'Penerapan kolaborasi AI agent untuk perancangan arsitektur, pembuatan fitur, dan debugging aplikasi secara terukur',
+                'website'      => '',
+                'summary'      => 'Eksperimen pengembangan perangkat lunak terstruktur dengan menggabungkan Antigravity IDE dan Claude AI untuk membangun website dan aplikasi yang rapi, responsif, dan teruji.',
+                'highlights'   => [
+                    'Perancangan spesifikasi teknis dan struktur prompt yang terarah',
+                    'Iterasi UI/UX dan validasi kode backend secara cepat',
+                    'Audit keamanan form, responsivitas layar, dan optimasi performa',
+                ],
+                'gallery'      => [],
+                'gallerySlots' => 3,
+                'download'     => null,
+            ],
+            [
+                'slug'         => 'multi-model-automation',
+                'name'         => 'Eksplorasi Otomasi Multi-Model AI',
+                'kind'         => 'mobile',
+                'type'         => 'AI Automation',
+                'tools'        => 'OpenClaw, Gemini AI & DeepSeek',
+                'function'     => 'Pemanfaatan asisten AI otonom dan berbagai LLM untuk otomasi alur kerja harian dan riset materi kuliah',
+                'website'      => '',
+                'summary'      => 'Pemanfaatan OpenClaw bersama model bahasa seperti Gemini AI, ChatGPT, dan DeepSeek untuk merangkum dokumentasi teknis, mengotomasi skrip, serta membandingkan solusi algoritma.',
+                'highlights'   => [
+                    'Integrasi asisten OpenClaw untuk membantu otomasi tugas berulang',
+                    'Perbandingan hasil penalaran kode menggunakan DeepSeek, Gemini, dan ChatGPT',
+                    'Penyusunan dokumentasi teknis dan pemecahan bug lintas bahasa pemrograman',
+                ],
                 'gallery'      => [],
                 'gallerySlots' => 3,
                 'download'     => null,
@@ -209,39 +294,62 @@ const PORTFOLIO_CATEGORIES = [
     ],
 ];
 
+/*
+ * 4 KATEGORI SKILLS (Tampil dalam bentuk grid ikon/logo interaktif tanpa teks statis)
+ * Seluruh URL ikon telah diverifikasi aktif (HTTP 200).
+ */
 const SKILLS_CATEGORIES = [
     [
-        'id'       => 'software-skills',
-        'title'    => 'Software Skills',
-        'subtitle' => 'Tools & bahasa pemrograman yang sehari-hari saya gunakan untuk membangun aplikasi',
-        'items'    => [
-            ['name' => 'Claude AI',       'category' => 'AI Assistant',     'focus' => 'Diskusi logika kode, debugging, dan eksplorasi solusi teknis'],
-            ['name' => 'Antigravity IDE', 'category' => 'Code Editor / IDE','focus' => 'Lingkungan kerja utama dalam menulis dan merapikan proyek web & aplikasi'],
-            ['name' => 'Android Studio',  'category' => 'Mobile Dev',       'focus' => 'Membangun aplikasi Android native menggunakan bahasa Java'],
-            ['name' => 'Arduino IDE',     'category' => 'Embedded IDE',     'focus' => 'Menulis dan mengunggah program C/C++ ke papan ESP32 & Arduino'],
-            ['name' => 'MS Office',       'category' => 'Administrasi',     'focus' => 'Menyusun laporan teknis, rekapitulasi spreadsheet, dan materi presentasi'],
-            ['name' => 'HTML',            'category' => 'Web Frontend',     'focus' => 'Menyusun struktur halaman web yang rapi dan semantik'],
-            ['name' => 'CSS',             'category' => 'Web Frontend',     'focus' => 'Mengatur tata letak responsif untuk tampilan desktop maupun mobile'],
-            ['name' => 'PHP',             'category' => 'Web Backend',      'focus' => 'Pemrograman backend PHP Native, pemrosesan data, dan koneksi API'],
+        'id'    => 'bahasa-komputer',
+        'title' => 'Bahasa Komputer',
+        'items' => [
+            ['name' => 'HTML',        'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg'],
+            ['name' => 'CSS',         'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg'],
+            ['name' => 'JavaScript',  'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg'],
+            ['name' => 'PHP',         'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg'],
+            ['name' => 'Java',        'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg'],
+            ['name' => 'Python',      'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg'],
+            ['name' => 'Kotlin',      'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kotlin/kotlin-original.svg'],
+            ['name' => 'TypeScript',  'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg'],
+            ['name' => 'C++',         'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg'],
         ],
     ],
     [
-        'id'       => 'hardware-skills',
-        'title'    => 'Hardware Skills',
-        'subtitle' => 'Perangkat mikrokontroler dan sistem tertanam untuk proyek IoT',
-        'items'    => [
-            ['name' => 'ESP32',   'category' => 'Mikrokontroler IoT', 'focus' => 'Koneksi Wi-Fi, pemanfaatan modul ESP32-CAM, pembacaan sensor & kontrol relay'],
-            ['name' => 'Arduino', 'category' => 'Embedded System',    'focus' => 'Perakitan rangkaian dasar, uji coba sensor analog/digital, dan aktuator'],
+        'id'    => 'framework',
+        'title' => 'Framework',
+        'items' => [
+            ['name' => 'Laravel',  'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg'],
+            ['name' => 'Node.JS',  'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg'],
+            ['name' => 'React',    'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg'],
+            ['name' => 'Next JS',  'icon' => 'https://cdn.simpleicons.org/nextdotjs/FFFFFF'],
         ],
     ],
     [
-        'id'       => 'network-skills',
-        'title'    => 'Network Engineer',
-        'subtitle' => 'Simulasi jaringan komputer, pemantauan paket data, dan sistem operasi Linux',
-        'items'    => [
-            ['name' => 'Wireshark',           'category' => 'Network Analysis',   'focus' => 'Memantau lalu lintas paket data dan mengecek protokol jaringan'],
-            ['name' => 'Cisco Packet Tracer', 'category' => 'Network Simulation', 'focus' => 'Merancang simulasi topologi LAN, pengalamatan IP, routing, dan VLAN'],
-            ['name' => 'Ubuntu',              'category' => 'Linux OS',           'focus' => 'Pengoperasian terminal Linux dasar, manajemen file, dan konfigurasi jaringan'],
+        'id'    => 'software',
+        'title' => 'Software',
+        'items' => [
+            ['name' => 'MS Office',           'icon' => 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-office.svg'],
+            ['name' => 'Antigravity',         'icon' => 'images/4.5 Google Antigravity.jpg'],
+            ['name' => 'Cisco Packet Tracer', 'icon' => 'https://cdn.simpleicons.org/cisco/38BDF8'],
+            ['name' => 'Wireshark',           'icon' => 'https://cdn.simpleicons.org/wireshark/38BDF8'],
+            ['name' => 'Android Studio',      'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg'],
+            ['name' => 'Arduino IDE',         'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/arduino/arduino-original.svg'],
+            ['name' => 'AutoCAD',             'icon' => 'https://cdn.simpleicons.org/autocad/F43F5E'],
+            ['name' => 'KiCAD',               'icon' => 'https://cdn.simpleicons.org/kicad/60A5FA'],
+            ['name' => 'Ubuntu',              'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg'],
+            ['name' => 'Winbox',              'icon' => 'https://cdn.simpleicons.org/mikrotik/38BDF8'],
+            ['name' => 'Windows',             'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg'],
+        ],
+    ],
+    [
+        'id'    => 'artificial-intelligence',
+        'title' => 'Artificial Intelligence',
+        'items' => [
+            ['name' => 'Claude AI', 'icon' => 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/claude-ai.svg'],
+            ['name' => 'Chat GPT',  'icon' => 'https://api.iconify.design/simple-icons/openai.svg?color=%2310a37f'],
+            ['name' => 'Gemini AI', 'icon' => 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/google-gemini.svg'],
+            ['name' => 'Deepseek',  'icon' => 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/deepseek.svg'],
+            ['name' => 'Openclaw',  'icon' => 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/openclaw.svg'],
         ],
     ],
 ];
@@ -294,7 +402,22 @@ const EVENT_EXPERIENCES = [
 ];
 
 /**
- * Cari satu project berdasarkan slug.
+ * Cari kategori portofolio berdasarkan slug key.
+ *
+ * @return array<string, mixed>|null
+ */
+function find_category_by_key(string $key): ?array
+{
+    if (!isset(PORTFOLIO_CATEGORIES[$key])) {
+        return null;
+    }
+    $cat = PORTFOLIO_CATEGORIES[$key];
+    $cat['key'] = $key;
+    return $cat;
+}
+
+/**
+ * Cari satu project berdasarkan slug di seluruh kategori.
  *
  * @return array<string, mixed>|null
  */
@@ -314,9 +437,19 @@ function find_project_by_slug(string $slug): ?array
 }
 
 /**
- * Menentukan link tombol pada tabel Portofolio:
- * - Jika project murni website ('kind' === 'website'), tombol langsung membuka URL website-nya.
- * - Jika bukan murni website (mobile, campuran web+mobile, hardware, design), tombol membuka halaman detail project.
+ * Hitung total seluruh project di semua kategori.
+ */
+function total_portfolio_projects(): int
+{
+    $sum = 0;
+    foreach (PORTFOLIO_CATEGORIES as $cat) {
+        $sum += count($cat['projects']);
+    }
+    return $sum;
+}
+
+/**
+ * Tentukan tujuan tombol aksi di tabel project.
  *
  * @param array<string, mixed> $project
  * @return array{href: string, label: string, external: bool}
@@ -330,7 +463,7 @@ function resolve_portfolio_action(array $project): array
         $isExternal = (bool) preg_match('#^https?://#i', $website);
         return [
             'href'     => $website,
-            'label'    => $isExternal ? 'Buka Website' : 'Halaman Ini',
+            'label'    => $isExternal ? 'Buka Website' : 'Halaman Utama',
             'external' => $isExternal,
         ];
     }

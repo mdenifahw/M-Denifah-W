@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /*
  * Konfigurasi utama website M. Denifah Wirayudha.
- * Kompatibel untuk Laragon (lokal) maupun Vercel (serverless PHP).
+ * Mendukung penuh Laragon (lokal) maupun Vercel (serverless PHP).
  */
 
 date_default_timezone_set('Asia/Jakarta');
@@ -13,31 +13,75 @@ if (is_file(__DIR__ . '/secrets.php')) {
     $__secrets = (array) require __DIR__ . '/secrets.php';
 }
 
+// Dukungan tambahan file .env lokal jika tersedia
+$__dotenvPath = dirname(__DIR__) . '/.env';
+if (is_file($__dotenvPath) && is_readable($__dotenvPath)) {
+    $__lines = file($__dotenvPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
+    foreach ($__lines as $__line) {
+        $__line = trim($__line);
+        if ($__line === '' || str_starts_with($__line, '#') || !str_contains($__line, '=')) {
+            continue;
+        }
+        [$__k, $__v] = explode('=', $__line, 2);
+        $__k = trim($__k);
+        if ($__k !== '' && !isset($__secrets[$__k])) {
+            $__secrets[$__k] = trim($__v, " \t\n\r\0\x0B\"'");
+        }
+    }
+}
+
+/**
+ * Membaca konfigurasi dari Environment Variables Vercel (SAPI/OS/$_ENV/$_SERVER) atau fallback lokal.
+ */
 function env_value(string $key, array $fallback = []): string
 {
-    $val = getenv($key);
-    if ($val === false || $val === '') {
-        $val = $_ENV[$key] ?? $_SERVER[$key] ?? ($fallback[$key] ?? '');
+    $candidates = [
+        getenv($key, true),
+        getenv($key),
+        $_ENV[$key] ?? null,
+        $_SERVER[$key] ?? null,
+        $fallback[$key] ?? null,
+    ];
+
+    foreach ($candidates as $val) {
+        if (is_string($val) || is_numeric($val)) {
+            $clean = trim((string) $val, " \t\n\r\0\x0B\"'");
+            if ($clean !== '') {
+                return $clean;
+            }
+        }
     }
-    return trim((string) $val);
+    return '';
+}
+
+function first_env(array $keys, array $fallback = []): string
+{
+    foreach ($keys as $k) {
+        $v = env_value($k, $fallback);
+        if ($v !== '') {
+            return $v;
+        }
+    }
+    return '';
 }
 
 $__rawToken = preg_replace(
     '/\s+/',
     '',
-    env_value('NOTIFY_TOKEN', $__secrets) ?: env_value('TELEGRAM_BOT_TOKEN', $__secrets)
+    first_env(['NOTIFY_TOKEN', 'TELEGRAM_BOT_TOKEN', 'BOT_TOKEN', 'TG_BOT_TOKEN'], $__secrets)
 ) ?? '';
+
 $__rawChatId = preg_replace(
     '/\s+/',
     '',
-    env_value('NOTIFY_CHAT_ID', $__secrets) ?: env_value('TELEGRAM_CHAT_ID', $__secrets)
+    first_env(['NOTIFY_CHAT_ID', 'TELEGRAM_CHAT_ID', 'CHAT_ID', 'TG_CHAT_ID'], $__secrets)
 ) ?? '';
 
 define('TELEGRAM_BOT_TOKEN', $__rawToken);
 define('TELEGRAM_CHAT_ID', $__rawChatId);
-define('APP_SECRET', env_value('APP_SECRET', $__secrets) ?: hash('sha256', 'mdw-portfolio-key|' . TELEGRAM_BOT_TOKEN));
-define('ASSET_VERSION', '20261213-3');
-unset($__secrets, $__rawToken, $__rawChatId);
+define('APP_SECRET', env_value('APP_SECRET', $__secrets) ?: hash('sha256', 'mdw-portfolio-key|' . ($__rawToken !== '' ? $__rawToken : __FILE__)));
+define('ASSET_VERSION', '20261216-2');
+unset($__secrets, $__dotenvPath, $__rawToken, $__rawChatId);
 
 // Identitas Pemilik Website
 define('SITE_NAME', 'M Denifah W');
@@ -90,9 +134,18 @@ function e(?string $value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+/**
+ * Mengembalikan URL siap pakai:
+ * - Jika URL eksternal (http://, https://, data:), dikembalikan apa adanya.
+ * - Jika path file lokal, tiap segmen di-encode agar nama file berspasi/kurung aman.
+ */
 function asset_url(string $path): string
 {
-    $segments = explode('/', ltrim($path, '/'));
+    $trimmed = trim($path);
+    if (preg_match('#^(https?:|data:)#i', $trimmed)) {
+        return $trimmed;
+    }
+    $segments = explode('/', ltrim($trimmed, '/'));
     return implode('/', array_map('rawurlencode', $segments));
 }
 
@@ -109,7 +162,7 @@ function text_length(string $s): int
 }
 
 /**
- * Token CSRF stateless berbasis HMAC (tetap aman di serverless Vercel tanpa PHP session).
+ * Token CSRF stateless berbasis HMAC (aman di serverless Vercel tanpa PHP session).
  */
 function csrf_token(): string
 {
@@ -135,7 +188,7 @@ function verify_csrf_token(?string $token): bool
 }
 
 /**
- * Memproses pesan kontak pengunjung secara privat tanpa mengekspos kanal tujuan ke publik.
+ * Memproses pengiriman pesan kontak secara privat tanpa membocorkan kanal notifikasi ke publik.
  *
  * @return array{ok: bool, message: string}
  */
@@ -157,10 +210,13 @@ function process_contact_message(string $email, string $userMessage): array
     }
 
     if (TELEGRAM_BOT_TOKEN === '' || TELEGRAM_CHAT_ID === '') {
-        return ['ok' => false, 'message' => 'Maaf, layanan pesan sedang tidak tersedia saat ini. Silakan coba beberapa saat lagi.'];
+        error_log('[ContactForm] Missing NOTIFY_TOKEN / NOTIFY_CHAT_ID environment variables on server.');
+        return [
+            'ok'      => false,
+            'message' => 'Maaf, layanan pesan sedang tidak tersedia saat ini. Silakan coba beberapa saat lagi.',
+        ];
     }
 
-    // Batas pengiriman 1 pesan per 12 detik via cookie
     $lastSent = (int) ($_COOKIE['mdw_last_sent'] ?? 0);
     $now = time();
     if ($lastSent > 0 && ($now - $lastSent) < 12) {
@@ -199,7 +255,6 @@ function process_contact_message(string $email, string $userMessage): array
         return ['ok' => true, 'message' => 'Pesan berhasil terkirim. Terima kasih telah menghubungi saya!'];
     }
 
-    // Catat detail error hanya di log internal server, jangan pernah tampilkan ke pengunjung
     error_log('[ContactForm] Delivery failed: ' . $res['error']);
     return [
         'ok'      => false,
@@ -208,8 +263,6 @@ function process_contact_message(string $email, string $userMessage): array
 }
 
 /**
- * Pengiriman notifikasi internal server-side.
- *
  * @param array<string, string> $payload
  * @return array{ok: bool, error: string, data: mixed}
  */

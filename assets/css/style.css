@@ -1980,6 +1980,423 @@ code {
 }
 
 /* ==========================================================================
+   PORTOFOLIO: 4 Category Image Card Buttons (Wireframe 1)
+   ========================================================================== */
+.portfolio-divisions-col {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+}
+
+.portfolio-divisions-head {
+  margin: 0;
+}
+
+.category-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.4rem);
+}
+
+.category-card-btn {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: #031d42;
+  border: 2px solid rgba(144, 224, 239, 0.24);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  color: #ffffff;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.24s ease,
+    background-color 0.22s ease;
+}
+
+.category-card-btn:hover,
+.category-card-btn:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--cyan);
+  background: #042554;
+  box-shadow:
+    0 18px 36px rgba(1, 8, 22, 0.55),
+    0 0 22px rgba(0, 180, 216, 0.28);
+}
+
+/* Upper rounded image frame matching wireframe */
+.category-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  inline-size: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #021530;
+  border-block-end: 2px solid rgba(144, 224, 239, 0.26);
+}
+
+.category-card-btn:hover .category-card-media {
+  border-block-end-color: var(--cyan);
+}
+
+.category-card-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+.category-card-btn:hover .category-card-img {
+  transform: scale(1.06);
+}
+
+.category-card-badge {
+  position: absolute;
+  inset-block-start: 0.7rem;
+  inset-inline-end: 0.75rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(2, 20, 48, 0.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(144, 224, 239, 0.3);
+  color: #e6f6ff;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Lower caption band matching wireframe */
+.category-card-caption {
+  padding: 0.95rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  text-align: center;
+  min-block-size: 58px;
+}
+
+.category-card-title {
+  font-size: clamp(0.84rem, 1.1vw, 0.96rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.category-card-arrow {
+  flex-shrink: 0;
+  color: var(--cyan-soft);
+  opacity: 0.78;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.category-card-btn:hover .category-card-arrow {
+  transform: translateX(4px);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   CATEGORY DETAIL PAGE: GIF Banner & Switcher (category.php)
+   ========================================================================== */
+.category-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-block-end: 1.35rem;
+}
+
+.category-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cat-switch-pill {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.81rem;
+  font-weight: 600;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.cat-switch-pill:hover {
+  color: #ffffff;
+  border-color: var(--cyan-soft);
+  background: rgba(0, 180, 216, 0.14);
+}
+
+.cat-switch-pill.is-active,
+.cat-switch-pill[aria-current="page"] {
+  background: var(--cyan);
+  border-color: transparent;
+  color: #021838;
+  font-weight: 700;
+}
+
+.category-gif-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  align-items: center;
+  gap: clamp(1.35rem, 3vw, 2.25rem);
+  padding: clamp(1.25rem, 2.8vw, 2rem);
+  margin-block-end: 1.5rem;
+  background:
+    radial-gradient(circle at 85% 50%, rgba(0, 180, 216, 0.16), transparent 60%),
+    var(--surface-card);
+}
+
+.category-hero-copy {
+  min-inline-size: 0;
+}
+
+.category-hero-title {
+  margin: 0.3rem 0 0.35rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.category-hero-sub {
+  margin: 0 0 0.7rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--cyan-soft);
+}
+
+.category-hero-desc {
+  margin: 0 0 1.05rem;
+  color: var(--ink-secondary);
+  max-inline-size: 56ch;
+}
+
+.category-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.category-gif-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #021430;
+  border: 1.5px solid rgba(92, 202, 227, 0.32);
+  box-shadow:
+    0 14px 32px rgba(1, 8, 22, 0.45),
+    0 0 22px rgba(0, 180, 216, 0.18);
+}
+
+.category-gif-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.category-table-section {
+  margin-block-start: 0.25rem;
+}
+
+/* ==========================================================================
+   SKILLS: Interactive Logo-Only Grid per Category (Wireframe 2)
+   ========================================================================== */
+.skills-header-center {
+  text-align: center;
+  max-inline-size: 680px;
+  margin-inline: auto;
+  margin-block-end: 2.1rem;
+}
+
+.skills-header-center .page-lead {
+  margin-inline: auto;
+}
+
+.skills-filter-bar {
+  margin-block-start: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.skill-filter-btn {
+  padding: 0.44rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+}
+
+.skill-filter-btn:hover {
+  color: #ffffff;
+  border-color: var(--cyan-soft);
+  background: rgba(0, 180, 216, 0.14);
+}
+
+.skill-filter-btn.is-active {
+  background: var(--cyan);
+  border-color: transparent;
+  color: #021838;
+  font-weight: 700;
+}
+
+.skills-Showcase-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.35rem;
+}
+
+.skill-category-block {
+  text-align: center;
+}
+
+.skill-category-block[hidden] {
+  display: none;
+}
+
+.skill-category-title {
+  margin: 0 0 1.15rem;
+  font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.skill-icons-grid {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-inline-size: 860px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.95rem;
+}
+
+.skill-icon-item {
+  display: flex;
+}
+
+/* Uniform Ocean-Blue Square Tile — Pure Logo Only at Rest (Wireframe 2) */
+.skill-icon-tile {
+  position: relative;
+  inline-size: 70px;
+  block-size: 70px;
+  padding: 13px;
+  border-radius: 10px;
+  background: #145374;
+  border: 1.5px solid rgba(144, 224, 239, 0.26);
+  box-shadow: 0 6px 16px rgba(1, 10, 26, 0.28);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+.skill-icon-tile:hover,
+.skill-icon-tile:focus-visible,
+.skill-icon-tile.is-active {
+  transform: translateY(-5px) scale(1.06);
+  background: #19678f;
+  border-color: var(--cyan-soft);
+  box-shadow:
+    0 12px 26px rgba(1, 8, 22, 0.46),
+    0 0 18px rgba(0, 180, 216, 0.36);
+  z-index: 5;
+}
+
+.skill-icon-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
+  transition: transform 0.22s ease;
+}
+
+.skill-icon-tile:hover .skill-icon-img,
+.skill-icon-tile:focus-visible .skill-icon-img,
+.skill-icon-tile.is-active .skill-icon-img {
+  transform: scale(1.08);
+}
+
+/* Interactive Floating Tooltip on Hover / Focus / Tap */
+.skill-icon-tile::after {
+  content: attr(data-skill-name);
+  position: absolute;
+  inset-block-end: calc(100% + 10px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%) translateY(6px);
+  padding: 0.32rem 0.68rem;
+  border-radius: 7px;
+  background: #02142e;
+  border: 1px solid var(--cyan-soft);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+
+.skill-icon-tile::before {
+  content: "";
+  position: absolute;
+  inset-block-end: calc(100% + 5px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%) translateY(6px) rotate(45deg);
+  inline-size: 9px;
+  block-size: 9px;
+  background: #02142e;
+  border-inline-end: 1px solid var(--cyan-soft);
+  border-block-end: 1px solid var(--cyan-soft);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+
+.skill-icon-tile:hover::after,
+.skill-icon-tile:focus-visible::after,
+.skill-icon-tile.is-active::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.skill-icon-tile:hover::before,
+.skill-icon-tile:focus-visible::before,
+.skill-icon-tile.is-active::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) rotate(45deg);
+}
+
+/* ==========================================================================
    Multi-Device Responsive Breakpoints
    ========================================================================== */
 @media (min-width: 1440px) {
@@ -2031,20 +2448,27 @@ code {
 
   .portfolio-layout {
     grid-template-columns: 1fr;
-    gap: 1.65rem;
+    gap: 1.85rem;
   }
 
   .portfolio-aside-inner {
     align-items: center;
   }
 
-  .section-intro-left {
+  .portfolio-divisions-head {
     text-align: center;
-    max-inline-size: 56ch;
+  }
+
+  .portfolio-divisions-head .page-lead {
+    margin-inline: auto;
   }
 
   .profile-notes-card {
     inline-size: 100%;
+  }
+
+  .category-gif-hero {
+    grid-template-columns: 1fr;
   }
 
   .project-showcase-grid {
@@ -2059,6 +2483,10 @@ code {
 
   .card-header {
     padding: 0.95rem 1.05rem;
+  }
+
+  .category-cards-grid {
+    grid-template-columns: 1fr;
   }
 
   .table-search {
@@ -2083,6 +2511,12 @@ code {
   .table-wrapper.is-scrollable,
   .table-wrapper.is-scrollable-tall {
     max-block-size: min(430px, 64dvh);
+  }
+
+  .skill-icon-tile {
+    inline-size: 62px;
+    block-size: 62px;
+    padding: 11px;
   }
 }
 
@@ -2124,6 +2558,16 @@ code {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .skill-icons-grid {
+    gap: 0.7rem;
+  }
+
+  .skill-icon-tile {
+    inline-size: 56px;
+    block-size: 56px;
+    padding: 10px;
+  }
+
   .gallery-btn {
     inline-size: 36px;
     block-size: 36px;
@@ -2147,5 +2591,248 @@ code {
   .nav-link[aria-current="page"],
   .nav-link.is-active {
     border: 2px solid Highlight;
+  }
+}
+
+/* ==========================================================================
+   LUMINOUS GLOWING BOXES ("Kesan Menyala" Across All Website Boxes)
+   ========================================================================== */
+
+/* Top Scroll Progress Glow Bar on Header */
+.site-header {
+  box-shadow: 0 6px 26px rgba(0, 119, 182, 0.18);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: -1px;
+  inline-size: 100%;
+  block-size: 2px;
+  background: linear-gradient(90deg, #0077B6 0%, #00B4D8 55%, #90e0ef 100%);
+  box-shadow: 0 0 12px rgba(0, 180, 216, 0.85), 0 0 24px rgba(0, 180, 216, 0.45);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+}
+
+/* Shared Ambient Neon-Cyan Rim & Outer Halo on Cards & Containers */
+.surface-card,
+.profile-notes-card {
+  position: relative;
+  border-color: rgba(72, 202, 228, 0.36);
+  box-shadow:
+    0 12px 32px rgba(1, 8, 22, 0.46),
+    0 0 22px rgba(0, 180, 216, 0.18),
+    inset 0 1px 0 rgba(144, 224, 239, 0.22),
+    inset 0 0 24px rgba(0, 180, 216, 0.06);
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.surface-card:hover,
+.profile-notes-card:hover {
+  border-color: rgba(92, 202, 227, 0.68);
+  box-shadow:
+    0 16px 38px rgba(1, 8, 22, 0.56),
+    0 0 30px rgba(0, 180, 216, 0.32),
+    0 0 6px rgba(144, 224, 239, 0.28),
+    inset 0 1px 0 rgba(180, 238, 250, 0.34),
+    inset 0 0 28px rgba(0, 180, 216, 0.1);
+}
+
+/* Cursor-Following Spotlight Sheen Inside Major Boxes */
+.surface-card::after,
+.profile-notes-card::after,
+.category-card-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    340px circle at var(--glow-x, 50%) var(--glow-y, 0%),
+    rgba(72, 202, 228, 0.16),
+    transparent 68%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.surface-card:hover::after,
+.profile-notes-card:hover::after,
+.category-card-btn:hover::after {
+  opacity: 1;
+}
+
+/* 4 Portfolio Division Image Cards — Luminous Frame */
+.category-card-btn {
+  position: relative;
+  border-color: rgba(72, 202, 228, 0.42);
+  box-shadow:
+    0 12px 28px rgba(1, 8, 22, 0.48),
+    0 0 22px rgba(0, 180, 216, 0.22),
+    inset 0 0 18px rgba(0, 180, 216, 0.08);
+}
+
+.category-card-btn:hover,
+.category-card-btn:focus-visible {
+  border-color: #67e8f9;
+  box-shadow:
+    0 20px 42px rgba(1, 8, 22, 0.6),
+    0 0 34px rgba(0, 180, 216, 0.48),
+    0 0 10px rgba(103, 232, 249, 0.42),
+    inset 0 0 22px rgba(0, 180, 216, 0.16);
+}
+
+/* 29 Skill Square Tiles — Vivid Glowing Boxes */
+.skill-icon-tile {
+  border-color: rgba(72, 202, 228, 0.44);
+  box-shadow:
+    0 6px 18px rgba(1, 10, 26, 0.36),
+    0 0 16px rgba(0, 180, 216, 0.22),
+    inset 0 1px 0 rgba(186, 230, 253, 0.28),
+    inset 0 0 14px rgba(0, 180, 216, 0.12);
+}
+
+.skill-icon-tile:hover,
+.skill-icon-tile:focus-visible,
+.skill-icon-tile.is-active {
+  border-color: #7dd3fc;
+  box-shadow:
+    0 14px 28px rgba(1, 8, 22, 0.52),
+    0 0 26px rgba(0, 180, 216, 0.58),
+    0 0 8px rgba(125, 211, 252, 0.55),
+    inset 0 0 16px rgba(125, 211, 252, 0.24);
+}
+
+/* Home Marquee Tech Boxes, Chips, Stat Pills & Media Frames */
+.tech-card {
+  border-color: rgba(72, 202, 228, 0.36);
+  box-shadow:
+    0 4px 14px rgba(1, 10, 26, 0.3),
+    0 0 14px rgba(0, 180, 216, 0.18),
+    inset 0 1px 0 rgba(144, 224, 239, 0.2);
+}
+
+.tech-card:hover {
+  border-color: #67e8f9;
+  box-shadow:
+    0 8px 20px rgba(1, 8, 22, 0.45),
+    0 0 22px rgba(0, 180, 216, 0.44);
+}
+
+.meta-chip,
+.stat-pill,
+.back-link,
+.project-spec-list {
+  border-color: rgba(72, 202, 228, 0.32);
+  box-shadow:
+    0 0 14px rgba(0, 180, 216, 0.14),
+    inset 0 1px 0 rgba(144, 224, 239, 0.16);
+}
+
+.category-gif-frame,
+.gallery-stage {
+  border-color: rgba(72, 202, 228, 0.45);
+  box-shadow:
+    0 14px 32px rgba(1, 8, 22, 0.48),
+    0 0 26px rgba(0, 180, 216, 0.26);
+}
+
+/* Form Input Boxes & Search Box — Luminous Cyan Rim */
+.field-group input,
+.field-group textarea,
+.search-input {
+  border-color: rgba(72, 202, 228, 0.32);
+  box-shadow:
+    0 0 12px rgba(0, 180, 216, 0.12),
+    inset 0 0 10px rgba(0, 180, 216, 0.05);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.22s ease,
+    background-color 0.2s ease;
+}
+
+.field-group input:hover,
+.field-group textarea:hover,
+.search-input:hover {
+  border-color: rgba(92, 202, 227, 0.55);
+  box-shadow: 0 0 18px rgba(0, 180, 216, 0.22);
+}
+
+.field-group input:focus,
+.field-group textarea:focus,
+.search-input:focus {
+  border-color: #67e8f9;
+  box-shadow:
+    0 0 0 3px rgba(0, 180, 216, 0.22),
+    0 0 24px rgba(0, 180, 216, 0.38);
+}
+
+/* Mobile Stacked Table Row Cards — Luminous Rim */
+@container (width < 600px) {
+  .data-table tbody tr {
+    border-color: rgba(72, 202, 228, 0.34);
+    box-shadow:
+      0 6px 16px rgba(1, 8, 22, 0.35),
+      0 0 16px rgba(0, 180, 216, 0.16);
+  }
+}
+
+/* ==========================================================================
+   BI-DIRECTIONAL INTERACTIVE SCROLL ANIMATIONS (Scroll Down & Scroll Up)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Subtle scroll-linked parallax depth on Polaroid stages */
+  .polaroid-stage {
+    translate: 0 var(--parallax-y, 0px);
+    transition: translate 0.14s linear;
+  }
+
+  /* Elements start offset below when out-of-view downward, or offset above when scrolled past */
+  html.has-scroll-anim [data-scroll-reveal] {
+    opacity: 0;
+    translate: 0 30px;
+    scale: 0.975;
+    transition:
+      opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, translate, scale;
+  }
+
+  /* Directional variants for left / right columns */
+  html.has-scroll-anim [data-scroll-reveal="left"] {
+    translate: -32px 18px;
+  }
+
+  html.has-scroll-anim [data-scroll-reveal="right"] {
+    translate: 32px 18px;
+  }
+
+  /* When element has scrolled off the TOP of the screen, flip its resting offset upward
+     so scrolling BACK UP animates it smoothly downward into view! */
+  html.has-scroll-anim [data-scroll-reveal].is-above {
+    translate: 0 -28px;
+  }
+
+  html.has-scroll-anim [data-scroll-reveal="left"].is-above {
+    translate: -28px -18px;
+  }
+
+  html.has-scroll-anim [data-scroll-reveal="right"].is-above {
+    translate: 28px -18px;
+  }
+
+  /* Active In-Viewport State */
+  html.has-scroll-anim [data-scroll-reveal].is-inview {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
   }
 }

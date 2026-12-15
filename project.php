@@ -21,13 +21,21 @@ require __DIR__ . '/includes/header.php';
 <main id="main-content" class="page-main project-detail-main">
   <section class="section-band">
     <div class="container">
+      <?php
+        $backHref = $project !== null && !empty($project['categoryKey'])
+            ? 'category.php?cat=' . rawurlencode((string) $project['categoryKey'])
+            : 'index.php#portofolio';
+        $backLabel = $project !== null && !empty($project['categoryTitle'])
+            ? 'Kembali ke ' . (string) $project['categoryTitle']
+            : 'Kembali ke Portofolio';
+      ?>
       <div class="breadcrumb-row">
-        <a href="index.php#portofolio" class="back-link">
+        <a href="<?= e($backHref) ?>" class="back-link">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m12 19-7-7 7-7"></path>
             <path d="M19 12H5"></path>
           </svg>
-          <span>Kembali ke Portofolio</span>
+          <span><?= e($backLabel) ?></span>
         </a>
       </div>
 

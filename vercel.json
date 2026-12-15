@@ -3,7 +3,7 @@
   "functions": {
     "api/*.php": {
       "runtime": "vercel-php@0.7.4",
-      "includeFiles": "{index.php,project.php,includes/**}"
+      "includeFiles": "{index.php,category.php,project.php,includes/**}"
     }
   },
   "routes": [
@@ -22,6 +22,10 @@
     {
       "src": "^/api/send-message(\\.php)?$",
       "dest": "/api/send-message.php"
+    },
+    {
+      "src": "^/category(\\.php)?$",
+      "dest": "/api/category.php"
     },
     {
       "src": "^/project(\\.php)?$",

@@ -241,7 +241,57 @@
   });
 
   /* ========================================================================
-     5. Experience Section: Live Event Filter
+     5. Skills Section: Interactive Category Filter & Mobile Tap Tooltip
+     ======================================================================== */
+  const skillFilterBtns = Array.from(document.querySelectorAll('[data-skill-filter]'));
+  const skillGroups = Array.from(document.querySelectorAll('[data-skill-group]'));
+
+  if (skillFilterBtns.length > 0 && skillGroups.length > 0) {
+    skillFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-skill-filter') || 'all';
+
+        skillFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        skillGroups.forEach((group) => {
+          const groupId = group.getAttribute('data-skill-group');
+          const shouldHide = target !== 'all' && groupId !== target;
+          group.hidden = shouldHide;
+          if (!shouldHide) {
+            group.classList.add('is-inview');
+            group.querySelectorAll('[data-scroll-reveal]').forEach((el) => {
+              el.classList.add('is-inview');
+            });
+          }
+        });
+      });
+    });
+  }
+
+  const skillTiles = Array.from(document.querySelectorAll('.skill-icon-tile'));
+  if (skillTiles.length > 0) {
+    skillTiles.forEach((tile) => {
+      tile.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const already = tile.classList.contains('is-active');
+        skillTiles.forEach((t) => t.classList.remove('is-active'));
+        if (!already) {
+          tile.classList.add('is-active');
+        }
+      });
+    });
+
+    document.addEventListener('click', () => {
+      skillTiles.forEach((t) => t.classList.remove('is-active'));
+    });
+  }
+
+  /* ========================================================================
+     6. Experience Section: Live Event Filter
      ======================================================================== */
   const eventFilterInput = document.getElementById('event-filter');
   const eventTable = document.getElementById('event-table');
@@ -392,6 +442,154 @@
         if (submitBtn instanceof HTMLButtonElement) submitBtn.disabled = false;
         if (btnText) btnText.textContent = 'Kirim';
       }
+    });
+  }
+
+  /* ========================================================================
+     7. Bi-Directional Scroll Animations, Scroll Progress & Box Spotlight Glow
+     ======================================================================== */
+  if (!prefersReducedMotion()) {
+    // A. Assign data-scroll-reveal automatically across all sections & boxes
+    const assignReveal = (selector, variant = 'up', staggerMs = 0, maxDelayMs = 420) => {
+      const nodes = Array.from(document.querySelectorAll(selector));
+      nodes.forEach((el, index) => {
+        if (!(el instanceof HTMLElement) || el.hasAttribute('data-scroll-reveal')) return;
+        el.setAttribute('data-scroll-reveal', variant);
+        if (staggerMs > 0) {
+          const delay = Math.min(index * staggerMs, maxDelayMs);
+          el.style.setProperty('--reveal-delay', `${delay}ms`);
+        }
+      });
+    };
+
+    // Hero & Portfolio split columns glide in from left/right
+    assignReveal('.hero-content', 'left');
+    assignReveal('.hero-visual', 'right');
+    assignReveal('.portfolio-aside', 'left');
+    assignReveal('.portfolio-divisions-head', 'right');
+
+    // Portfolio 4 division cards stagger in
+    document.querySelectorAll('.category-cards-grid').forEach((grid) => {
+      Array.from(grid.children).forEach((card, idx) => {
+        if (card instanceof HTMLElement) {
+          card.setAttribute('data-scroll-reveal', 'up');
+          card.style.setProperty('--reveal-delay', `${idx * 85}ms`);
+        }
+      });
+    });
+
+    // Skills header, category blocks & staggered skill icon boxes
+    assignReveal('.skills-header-center', 'up');
+    document.querySelectorAll('.skill-category-block').forEach((block) => {
+      if (block instanceof HTMLElement) {
+        block.setAttribute('data-scroll-reveal', 'up');
+      }
+      Array.from(block.querySelectorAll('.skill-icon-item')).forEach((item, idx) => {
+        if (item instanceof HTMLElement) {
+          item.setAttribute('data-scroll-reveal', 'up');
+          item.style.setProperty('--reveal-delay', `${Math.min(idx * 35, 320)}ms`);
+        }
+      });
+    });
+
+    // Experience, Contact, Category Detail & Project Detail blocks
+    assignReveal('.section-head-simple', 'up');
+    assignReveal('.stacked-tables > .surface-card', 'up', 90);
+    assignReveal('.contact-col-brand', 'left');
+    assignReveal('.contact-col-social', 'up', 80);
+    assignReveal('.contact-col-form', 'right');
+    assignReveal('.category-topbar', 'up');
+    assignReveal('.category-gif-hero', 'up');
+    assignReveal('.category-table-section', 'up', 90);
+    assignReveal('.breadcrumb-row', 'up');
+    assignReveal('.project-showcase', 'up');
+
+    const revealTargets = Array.from(document.querySelectorAll('[data-scroll-reveal]'));
+    if (revealTargets.length > 0 && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('has-scroll-anim');
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const el = entry.target;
+            if (!(el instanceof HTMLElement)) return;
+
+            if (entry.isIntersecting) {
+              el.classList.add('is-inview');
+              el.classList.remove('is-above');
+            } else {
+              // Reversible on both scroll-down and scroll-up!
+              el.classList.remove('is-inview');
+              if (entry.boundingClientRect.top < 0) {
+                el.classList.add('is-above');
+              } else {
+                el.classList.remove('is-above');
+              }
+            }
+          });
+        },
+        {
+          threshold: 0.08,
+          rootMargin: '0px 0px -5% 0px',
+        }
+      );
+
+      revealTargets.forEach((el) => revealObserver.observe(el));
+    }
+
+    // B. Top Glowing Scroll Progress Bar & Gentle Polaroid Parallax
+    const polaroidStages = Array.from(document.querySelectorAll('.polaroid-stage'));
+    let scrollTicking = false;
+
+    const updateScrollEffects = () => {
+      scrollTicking = false;
+      const docEl = document.documentElement;
+      const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+      const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      docEl.style.setProperty('--scroll-progress', progress.toFixed(4));
+
+      const vhCenter = window.innerHeight * 0.5;
+      polaroidStages.forEach((stage) => {
+        if (!(stage instanceof HTMLElement)) return;
+        const rect = stage.getBoundingClientRect();
+        if (rect.bottom < -100 || rect.top > window.innerHeight + 100) return;
+        const centerOffset = (rect.top + rect.height * 0.5 - vhCenter) / window.innerHeight;
+        const parallaxPx = Math.max(-14, Math.min(14, centerOffset * -24));
+        stage.style.setProperty('--parallax-y', `${parallaxPx.toFixed(1)}px`);
+      });
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollEffects);
+        }
+      },
+      { passive: true }
+    );
+    updateScrollEffects();
+  }
+
+  // C. Interactive Cursor-Following Spotlight Glow on Cards
+  if (window.matchMedia('(hover: hover)').matches) {
+    const glowBoxes = document.querySelectorAll(
+      '.surface-card, .profile-notes-card, .category-card-btn'
+    );
+    glowBoxes.forEach((box) => {
+      if (!(box instanceof HTMLElement)) return;
+      box.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = box.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          box.style.setProperty('--glow-x', `${x.toFixed(0)}px`);
+          box.style.setProperty('--glow-y', `${y.toFixed(0)}px`);
+        },
+        { passive: true }
+      );
     });
   }
 })();
