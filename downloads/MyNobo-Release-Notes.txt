@@ -1,0 +1,9 @@
+My Nobo — Reading & Note-Taking Mobile Application
+==================================================
+Developer : M. Denifah Wirayudha (Sistem Komputer)
+Platform  : Android (Kotlin)
+Category  : Mobile App — Membaca & Mencatat
+
+Catatan Instalasi:
+Letakkan file APK rilis terbaru (misalnya MyNobo.apk) di folder downloads/
+dan sesuaikan path 'file' pada includes/data.php jika ingin langsung mengunduh file .apk.

@@ -10,7 +10,7 @@ $prefix = $isSinglePage ? '' : 'index.php';
     <div class="container footer-inner">
       <div class="footer-brand">
         <img
-          src="<?= e(asset_url('images/1.3 Logo Pribadi.png')) ?>"
+          src="<?= e(asset_url('images/1.2 Logo Pribadi.png')) ?>"
           alt=""
           class="footer-logo"
           width="26"

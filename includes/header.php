@@ -15,7 +15,7 @@ $brandHref = $isSinglePage ? '#home' : 'index.php#home';
   <meta name="description" content="Website portfolio pribadi <?= e(SITE_FULL_NAME) ?> — <?= e(SITE_ROLE) ?>. Menampilkan Portofolio, Skills, Experience, dan Contact.">
   <meta name="theme-color" content="#013066">
   <title><?= e($pageTitle) ?> — <?= e(SITE_NAME) ?></title>
-  <link rel="icon" type="image/png" href="<?= e(asset_url('images/1.3 Logo Pribadi.png')) ?>">
+  <link rel="icon" type="image/png" href="<?= e(asset_url('images/1.2 Logo Pribadi.png')) ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@ $brandHref = $isSinglePage ? '#home' : 'index.php#home';
       <a class="site-brand" href="<?= e($brandHref) ?>" aria-label="<?= e(SITE_FULL_NAME) ?> — Kembali ke atas">
         <span class="brand-logo-wrap">
           <img
-            src="<?= e(asset_url('images/1.3 Logo Pribadi.png')) ?>"
+            src="<?= e(asset_url('images/1.2 Logo Pribadi.png')) ?>"
             alt="Logo <?= e(SITE_NAME) ?>"
             class="brand-logo"
             width="40"

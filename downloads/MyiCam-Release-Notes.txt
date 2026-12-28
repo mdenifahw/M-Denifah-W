@@ -1,0 +1,9 @@
+My iCam — iPhone-Style Camera Processing Mobile Application
+===========================================================
+Developer : M. Denifah Wirayudha (Sistem Komputer)
+Platform  : Android (Kotlin & Python)
+Category  : Mobile App — Fotografi & Pemrosesan Gambar
+
+Catatan Instalasi:
+Letakkan file APK rilis terbaru (misalnya MyiCam.apk) di folder downloads/
+dan sesuaikan path 'file' pada includes/data.php jika ingin langsung mengunduh file .apk.

@@ -661,9 +661,11 @@ code {
 .tech-icon-box {
   inline-size: 34px;
   block-size: 34px;
-  border-radius: 7px;
+  padding: 5px;
+  border-radius: 8px;
   overflow: hidden;
-  background: #ffffff;
+  background: #145374;
+  border: 1px solid rgba(144, 224, 239, 0.25);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -672,7 +674,7 @@ code {
 .tech-icon-box img {
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .tech-name {

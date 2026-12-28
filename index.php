@@ -442,7 +442,7 @@ require __DIR__ . '/includes/header.php';
           <div class="contact-identity">
             <span class="contact-logo-box">
               <img
-                src="<?= e(asset_url('images/1.3 Logo Pribadi.png')) ?>"
+                src="<?= e(asset_url('images/1.2 Logo Pribadi.png')) ?>"
                 alt="Logo <?= e(SITE_NAME) ?>"
                 width="60"
                 height="60"

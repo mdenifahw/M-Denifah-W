@@ -80,7 +80,7 @@ $__rawChatId = preg_replace(
 define('TELEGRAM_BOT_TOKEN', $__rawToken);
 define('TELEGRAM_CHAT_ID', $__rawChatId);
 define('APP_SECRET', env_value('APP_SECRET', $__secrets) ?: hash('sha256', 'mdw-portfolio-key|' . ($__rawToken !== '' ? $__rawToken : __FILE__)));
-define('ASSET_VERSION', '20261216-2');
+define('ASSET_VERSION', '20261228-1');
 unset($__secrets, $__dotenvPath, $__rawToken, $__rawChatId);
 
 // Identitas Pemilik Website

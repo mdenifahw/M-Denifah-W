@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 const NAV_ITEMS = [
@@ -9,12 +10,33 @@ const NAV_ITEMS = [
     ['id' => 'contact',    'label' => 'Contact',    'href' => '#contact'],
 ];
 
+// Seluruh logo pada Home diambil melalui tautan ikon eksternal (sama seperti bagian Skills) agar ukuran project ringan
 const HOME_TECHNOLOGIES = [
-    ['name' => 'Laravel',            'image' => 'images/4.1 Laravel.jpg',            'tag' => 'Backend Framework'],
-    ['name' => 'Claude AI',          'image' => 'images/4.2 Claude AI.jpg',          'tag' => 'AI Assistant'],
-    ['name' => 'Flutter',            'image' => 'images/4.3 Flutter.jpg',            'tag' => 'Cross-Platform'],
-    ['name' => 'Git',                'image' => 'images/4.4 Git.jpg',                'tag' => 'Version Control'],
-    ['name' => 'Google Antigravity', 'image' => 'images/4.5 Google Antigravity.jpg', 'tag' => 'Development IDE'],
+    [
+        'name'  => 'Laravel',
+        'image' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg',
+        'tag'   => 'Backend Framework',
+    ],
+    [
+        'name'  => 'Claude AI',
+        'image' => 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/claude-ai.svg',
+        'tag'   => 'AI Assistant',
+    ],
+    [
+        'name'  => 'Flutter',
+        'image' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg',
+        'tag'   => 'Cross-Platform',
+    ],
+    [
+        'name'  => 'Git',
+        'image' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg',
+        'tag'   => 'Version Control',
+    ],
+    [
+        'name'  => 'Google Antigravity',
+        'image' => 'https://antigravity.google/assets/image/antigravity-logo.png',
+        'tag'   => 'Development IDE',
+    ],
 ];
 
 const PORTFOLIO_PROFILE_NOTES = [
@@ -29,18 +51,14 @@ const PORTFOLIO_PROFILE_NOTES = [
  * Masing-masing kategori tampil sebagai kartu gambar bergaya tombol di #portofolio
  * dan mengarah ke halaman category.php?cat=<key> yang dilengkapi GIF interaktif
  * di bagian atas serta tabel daftar project di bawahnya.
- *
- * Catatan:
- * - 'cover' : gambar latar kartu kategori di halaman utama (dari folder images/)
- * - 'gif'   : URL atau path lokal file GIF animasi di bagian atas halaman kategori
  */
 const PORTFOLIO_CATEGORIES = [
     'software-engineer' => [
         'title'       => 'Software Engineer',
         'caption'     => 'SOFTWARE ENGINEER',
         'subtitle'    => 'Website App, Mobile App & UI/UX Prototyping',
-        'description' => 'Pengembangan aplikasi berbasis web PHP Native, aplikasi mobile Android (Java), serta perancangan antarmuka sistem.',
-        'cover'       => 'images/2.0 Software Engineer.png',
+        'description' => 'Pengembangan aplikasi berbasis web PHP Native, aplikasi mobile Android (Java & Kotlin), serta perancangan antarmuka sistem.',
+        'cover'       => 'images/BG Software Engineer.png',
         'gif'         => 'https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif',
         'projects'    => [
             [
@@ -106,32 +124,81 @@ const PORTFOLIO_CATEGORIES = [
                 ],
             ],
             [
+                'slug'         => 'my-nobo',
+                'name'         => 'My Nobo',
+                'kind'         => 'mobile',
+                'type'         => 'Mobile App',
+                'tools'        => 'Kotlin',
+                'function'     => 'Aplikasi membaca & mencatat.',
+                'website'      => '',
+                'summary'      => 'My Nobo adalah aplikasi Android berbasis Kotlin yang saya buat untuk memudahkan aktivitas membaca materi sekaligus menyimpan catatan penting secara rapi di ponsel.',
+                'highlights'   => [
+                    'Ruang baca yang bersih dan nyaman untuk penggunaan harian',
+                    'Penyimpanan dan pengelolaan catatan pribadi secara praktis',
+                    'Dibangun native dengan bahasa Kotlin agar ringan dijalankan',
+                ],
+                'gallery'      => [
+                    ['src' => 'images/2.4 My Nobo.png', 'caption' => 'Tampilan Aplikasi My Nobo'],
+                ],
+                'gallerySlots' => 4,
+                'download'     => [
+                    'label' => 'Download File My Nobo',
+                    'file'  => 'downloads/MyNobo-Release-Notes.txt',
+                    'note'  => 'File unduhan berada di folder downloads/ (siap diganti dengan file .apk versi terbaru).',
+                ],
+            ],
+            [
+                'slug'         => 'my-icam',
+                'name'         => 'My iCam',
+                'kind'         => 'mobile',
+                'type'         => 'Mobile App',
+                'tools'        => 'Kotlin & Python',
+                'function'     => 'Aplikasi kamera yang memberikan kualitas gambar seperti menggunakan iPhone Series.',
+                'website'      => '',
+                'summary'      => 'My iCam adalah aplikasi kamera Android berbasis Kotlin & Python yang dirancang untuk mengolah warna, pencahayaan, dan ketajaman foto agar mendekati karakter hasil kamera iPhone Series.',
+                'highlights'   => [
+                    'Pemrosesan tone warna dan kontras otomatis ala iPhone Series',
+                    'Antarmuka pemotretan simpel dan responsif berbasis Kotlin',
+                    'Dukungan olah citra teroptimasi menggunakan modul Python',
+                ],
+                'gallery'      => [
+                    ['src' => 'images/2.3 My iCam.png', 'caption' => 'Tampilan Aplikasi My iCam'],
+                ],
+                'gallerySlots' => 4,
+                'download'     => [
+                    'label' => 'Download File My iCam',
+                    'file'  => 'downloads/MyiCam-Release-Notes.txt',
+                    'note'  => 'File unduhan berada di folder downloads/ (siap diganti dengan file .apk versi terbaru).',
+                ],
+            ],
+            [
                 'slug'         => 'defostore',
                 'name'         => 'Defostore',
                 'kind'         => 'website',
                 'type'         => 'Web App',
                 'tools'        => 'PHP Native',
-                'function'     => 'Aplikasi manajemen keuangan pribadi',
+                'function'     => 'Aplikasi berbasis web untuk menampilkan produk affiliate.',
                 'website'      => 'https://defostore.vercel.app/index.html',
-                'summary'      => 'Defostore adalah aplikasi berbasis web untuk membantu pencatatan transaksi dan pengelolaan keuangan pribadi langsung melalui browser.',
+                'summary'      => 'Defostore adalah aplikasi berbasis web untuk menampilkan produk affiliate.',
                 'highlights'   => [
-                    'Pencatatan transaksi masuk dan keluar secara terstruktur',
-                    'Ringkasan saldo yang terhitung otomatis',
-                    'Dapat diakses dari browser desktop maupun ponsel',
+                    'Tampilannya sederhana dan mudah digunakan',
                 ],
                 'gallery'      => [],
                 'gallerySlots' => 3,
                 'download'     => null,
             ],
             [
-                'slug'         => 'figma-design',
-                'name'         => 'Figma UI/UX Design',
-                'kind'         => 'design',
-                'type'         => 'UI/UX Design',
-                'tools'        => 'Figma',
-                'function'     => 'Perancangan wireframe, prototype, dan tampilan antarmuka aplikasi web maupun mobile',
-                'summary'      => 'Dokumentasi rancangan antarmuka aplikasi dan website yang saya kerjakan di Figma sebelum diimplementasikan ke dalam kode.',
-                'highlights'   => [],
+                'slug'         => 'my-koran',
+                'name'         => 'My Koran',
+                'kind'         => 'website',
+                'type'         => 'Web App',
+                'tools'        => 'PHP Native',
+                'function'     => 'Aplikasi berbasis web latihan tes pauli ataupun kraepelin.',
+                'website'      => 'https://my-koran-eosin.vercel.app/',
+                'summary'      => 'My Koran adalah aplikasi berbasis web untuk latihan tes pauli ataupun kraepelin.',
+                'highlights'   => [
+                    'Tampilannya sederhana dan mudah digunakan',
+                ],
                 'gallery'      => [],
                 'gallerySlots' => 3,
                 'download'     => null,
@@ -144,7 +211,7 @@ const PORTFOLIO_CATEGORIES = [
         'caption'     => 'EMBEDDED SYSTEM & IOT',
         'subtitle'    => 'Mikrokontroler, Sensor, Otomasi & Desain CAD',
         'description' => 'Perancangan perangkat berbasis ESP32, ESP32-CAM, Arduino, beserta desain komponen teknis pendukungnya.',
-        'cover'       => 'images/2.1 Embedded System & IoT.png',
+        'cover'       => 'images/BG Embedded System & IoT.png',
         'gif'         => 'https://media.giphy.com/media/l0HlNaQ6gWfllcjDO/giphy.gif',
         'projects'    => [
             [
@@ -204,7 +271,7 @@ const PORTFOLIO_CATEGORIES = [
         'caption'     => 'NETWORKING',
         'subtitle'    => 'Topologi Jaringan, Analisis Paket & Konfigurasi Router',
         'description' => 'Simulasi arsitektur jaringan komputer, manajemen perangkat MikroTik via Winbox, serta analisis lalu lintas paket data.',
-        'cover'       => 'images/2.2 Networking.jpg',
+        'cover'       => 'images/BG Networking.jpg',
         'gif'         => 'https://media.giphy.com/media/26tn33aiTi1jkl6H6/giphy.gif',
         'projects'    => [
             [
@@ -251,7 +318,7 @@ const PORTFOLIO_CATEGORIES = [
         'caption'     => 'ARTIFICIAL INTELLIGENCE',
         'subtitle'    => 'AI-Assisted Engineering, Prompt Workflow & Agentic Automation',
         'description' => 'Pemanfaatan model AI modern dan agentic workflow untuk mempercepat riset, penulisan kode, dan otomasi tugas teknis.',
-        'cover'       => 'images/2.3 Artificial Intelligence.png',
+        'cover'       => 'images/BG Artificial Intelligence.png',
         'gif'         => 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenZyZHI5OXM2eW95b3pmMG40cWVrMDhtNjVuM3A4dGNxa2g2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L1R1tvI9svkIWwpVYr/giphy.gif',
         'projects'    => [
             [
@@ -329,7 +396,7 @@ const SKILLS_CATEGORIES = [
         'title' => 'Software',
         'items' => [
             ['name' => 'MS Office',           'icon' => 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/microsoft-office.svg'],
-            ['name' => 'Antigravity',         'icon' => 'images/4.5 Google Antigravity.jpg'],
+            ['name' => 'Antigravity',         'icon' => 'https://antigravity.google/assets/image/antigravity-logo.png'],
             ['name' => 'Cisco Packet Tracer', 'icon' => 'https://cdn.simpleicons.org/cisco/38BDF8'],
             ['name' => 'Wireshark',           'icon' => 'https://cdn.simpleicons.org/wireshark/38BDF8'],
             ['name' => 'Android Studio',      'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/androidstudio/androidstudio-original.svg'],
