@@ -1,0 +1,7 @@
+.git
+.vercel
+.env
+.env.*
+includes/secrets.php
+.DS_Store
+Thumbs.db

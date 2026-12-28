@@ -410,10 +410,20 @@
       }
 
       try {
+        const formBody = new URLSearchParams();
+        new FormData(contactForm).forEach((value, key) => {
+          if (typeof value === 'string') {
+            formBody.append(key, value);
+          }
+        });
+
         const response = await fetch(endpoint, {
           method: 'POST',
-          body: new FormData(contactForm),
-          headers: { Accept: 'application/json' },
+          body: formBody,
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+          },
         });
 
         const data = await response.json().catch(() => ({

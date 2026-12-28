@@ -17,8 +17,25 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     exit;
 }
 
+// Baca payload dari $_POST, dengan fallback php://input (urlencoded maupun JSON) untuk kompatibilitas penuh CGI/Serverless Vercel
+$payload = $_POST;
+if (empty($payload)) {
+    $rawBody = (string) file_get_contents('php://input');
+    if ($rawBody !== '') {
+        $jsonBody = json_decode($rawBody, true);
+        if (is_array($jsonBody)) {
+            $payload = $jsonBody;
+        } else {
+            parse_str($rawBody, $parsedBody);
+            if (is_array($parsedBody)) {
+                $payload = $parsedBody;
+            }
+        }
+    }
+}
+
 // Honeypot spam filter
-$honeypot = trim((string) ($_POST['website_url'] ?? ''));
+$honeypot = trim((string) ($payload['website_url'] ?? ''));
 if ($honeypot !== '') {
     echo json_encode([
         'ok'      => true,
@@ -27,7 +44,7 @@ if ($honeypot !== '') {
     exit;
 }
 
-$token = isset($_POST['csrf_token']) ? (string) $_POST['csrf_token'] : null;
+$token = isset($payload['csrf_token']) ? (string) $payload['csrf_token'] : null;
 if (!verify_csrf_token($token)) {
     http_response_code(403);
     echo json_encode([
@@ -37,8 +54,8 @@ if (!verify_csrf_token($token)) {
     exit;
 }
 
-$email = (string) ($_POST['email'] ?? '');
-$message = (string) ($_POST['message'] ?? '');
+$email = (string) ($payload['email'] ?? '');
+$message = (string) ($payload['message'] ?? '');
 
 $result = process_contact_message($email, $message);
 
